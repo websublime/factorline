@@ -82,9 +82,31 @@ Nothing is chosen.
 
 `assumed` The fixture is committed here once the runs are over.
 
+## Pilot
+
+`stated` Accepted by the owner on 2026-12-17. The owner has no stop number yet, and no
+measurement exists to base one on.
+
+Before the exit criterion is frozen, arm B alone runs on the three issues, with the
+Standard issue run twice. Four runs. The pilot uses the controls and measures above.
+
+| The pilot gives | It settles |
+| --- | --- |
+| Time and tokens of the baseline | K, the cost ceiling |
+| The difference between two runs of the same cell | M, the defect margin, and the number of runs |
+| Defects of the baseline | Whether the issues discriminate. `assumed` If arm B has zero defects on all three, the issues are replaced before any other run |
+
+The exit criterion, K, M and the stop number are written after the pilot and before any
+run of arm A or arm C. They do not move after that.
+
+`assumed` Known cost: the owner sees the result of arm B before setting the numbers,
+which can bias K.
+
+`assumed` Pilot runs count as arm B results only if the issues are kept.
+
 ## Exit criterion
 
-`open` **Not set.** The owner writes the numbers. The spike does not start without them.
+`open` **Not set.** The owner writes the numbers after the pilot. Arms A and C do not start without them.
 
 Everything below in this section is a proposal, `assumed`, to accept, change or replace.
 It follows the open review proposal to write the number of runs, the threshold and the
