@@ -1,7 +1,7 @@
 # S0 pilot results: arm B, four runs
 
 Status: **incomplete**. The four runs happened on the owner's machine on 2026-12-17.
-Two measures are missing: the CI result of each run, and the defect count.
+The defect count is missing, and three CI results are not explained.
 
 Source: the owner's notes and the four omp session logs, read on 2026-12-17.
 Session logs and transcripts stay local and are not in this repository.
@@ -47,11 +47,44 @@ The classes were a reading of the issue texts. The diffs agree with them.
 | b2, b3 | Standard | One source file in one module | Yes |
 | b4 | Substantive | Two source files, one test file, the design spine and a crate plan | Yes |
 
+## CI results
+
+Read from screenshots of `gh pr checks` sent by the owner on 2026-12-17. One CI run per
+pull request, at the head commit of the table above. No job was re-run.
+
+| Pull request | Passed | Failed | Cancelled | Skipped |
+| --- | --- | --- | --- | --- |
+| Baseline (empty commit) | 21 | 0 | 0 | 4 |
+| b1 | 20 | `run-report-gate` | 0 | 4 |
+| b2 | 19 | `run-report-gate` | `exclusivity` (macOS), after 15m1s | 4 |
+| b3 | 19 | `run-report-gate`, `exclusivity` (macOS), after 1m34s | 0 | 4 |
+| b4 | 19 | `run-report-gate` | `exclusivity` (macOS), after 15m1s | 4 |
+
+The four skipped jobs belong to the `release` workflow, in every pull request.
+
+What this shows:
+
+- CI runs in a private copy without extra secrets. The baseline is fully green.
+- `run-report-gate` passes on the empty baseline and fails in all four runs, as
+  predicted. It also fails b1, which changes one test file.
+- By the definition fixed before the runs (every job green on the baseline is green,
+  `run-report-gate` and `release` excluded), b1 is green and b2, b3 and b4 are not.
+- `exclusivity` passed on the baseline (2m13s) and on b1 (1m4s). It did not pass on
+  b2, b3 and b4. Those three diffs touch `commands/agents.rs`, `commands/init.rs`,
+  `exit.rs`, tests and docs. The job tests storage, engine, sync and health lock
+  behaviour. Whether the diffs caused it is `unproven`: the job logs were not read.
+  The job has a 45 minute timeout in `ci.yml`, so a cancel at 15m1s is not that timeout.
+- No agent looked at CI after opening its pull request, and each session was closed
+  when the pull request was open. The runbook ends a run at green CI or at the time box.
+  So for b2, b3 and b4 the outcome is not settled: the agent was not given the chance to
+  see and fix a red CI.
+
+Outcome as recorded: b1 `delivered`. b2, b3 and b4 open, pending the cause of the
+`exclusivity` result.
+
 ## What is missing
 
-1. **CI results.** No baseline result and no per-run result were recorded. No agent
-   looked at CI after opening its pull request. Whether a run is `delivered` is not known.
-   The results can still be read from the pull requests of the private copies.
+1. **The cause of three CI results.** See "CI results" below.
 2. **Defects.** The three held-out check files have the same hash, and that hash is
    the hash of the two-line format example of the runbook. No real check was written.
    Checks written now are written after the runs and after the operator saw the final
