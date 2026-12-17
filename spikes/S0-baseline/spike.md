@@ -83,10 +83,24 @@ Checked on 2026-12-17 at commit `0502ba0` (a shallow clone of the default branch
 | CI runs on pull requests | Yes | `.github/workflows/ci.yml` has a `pull_request` trigger |
 | A stack the owner knows | `assumed` | Rust workspace, the owner's own repository |
 
-`open` Arm B and arm C cannot simply delete the process files. The `doc-lint` job and
-the scripts under `scripts/checks/` read `CLAUDE.md` and `docs/PROCESS.md`, so CI is
-expected to fail without them. Not run. The way to keep the files on disk and out of the
-agent's context has to be chosen and verified in the harness documentation before the pilot.
+Arm B and arm C cannot simply delete the process files. The `doc-lint` job and the
+scripts under `scripts/checks/` read `CLAUDE.md` and `docs/PROCESS.md`, so CI is expected
+to fail without them. Not run.
+
+`stated` The harness of the pilot is omp (owner, 2026-12-17).
+
+The source of the npm package `@oh-my-pi/pi-coding-agent` 19.7.1, read on 2026-12-17,
+has the launch flag `--no-context-files`, described as "Disable context files (AGENTS.md,
+CLAUDE.md, ...)" (`src/commands/launch-help.ts`). With it, context file discovery is
+skipped (`src/sdk.ts`, `pinnedContextFiles`). The flags `--no-rules`, `--no-skills` and
+`--no-extensions` also exist (`src/cli/flag-tables.ts`). Read in source only. No live run.
+
+`assumed` Arm B and arm C keep the process files on disk and launch omp with
+`--no-context-files --no-rules --no-skills --no-extensions`.
+
+`open` Not checked: whether omp loads the hooks and agents under `.claude/` with these
+flags. The agent can still open the files with its tools, so each run records whether it
+read `CLAUDE.md`, `AGENTS.md` or `docs/PROCESS.md`.
 
 `assumed` Many issue texts name steps of the current process and end with a choice
 left to the owner. The issue texts for the spike are rewritten without process terms,
@@ -96,7 +110,7 @@ and each such choice goes into the answer sheet.
 
 - The three issues, each with its base commit. `assumed` An issue already fixed on the
   main branch is usable only if the fix is not reachable from the prepared branches.
-- Harness, harness version and models.
+- omp version and models.
 - Issue texts, answer sheets and held-out checks.
 - Who operates and who judges. `assumed` Not the same person.
 
