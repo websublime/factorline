@@ -1,7 +1,7 @@
 # S0 pilot results: arm B, four runs
 
 Status: **incomplete**. The four runs happened on the owner's machine on 2026-12-17.
-The defect count is missing, and three CI results are not explained.
+The defect count is missing, and the outcome of three runs waits for a decision.
 
 Source: the owner's notes and the four omp session logs, read on 2026-12-17.
 Session logs and transcripts stay local and are not in this repository.
@@ -70,21 +70,35 @@ What this shows:
 - By the definition fixed before the runs (every job green on the baseline is green,
   `run-report-gate` and `release` excluded), b1 is green and b2, b3 and b4 are not.
 - `exclusivity` passed on the baseline (2m13s) and on b1 (1m4s). It did not pass on
-  b2, b3 and b4. Those three diffs touch `commands/agents.rs`, `commands/init.rs`,
-  `exit.rs`, tests and docs. The job tests storage, engine, sync and health lock
-  behaviour. Whether the diffs caused it is `unproven`: the job logs were not read.
-  The job has a 45 minute timeout in `ci.yml`, so a cancel at 15m1s is not that timeout.
+  b2, b3 and b4. The owner sent the job output of b2 and b3 on 2026-12-17:
+  - b2: the job never ran. Annotation: "The job was not acquired by Runner of type
+    hosted even after multiple attempts", with a notice about macOS arm64 capacity.
+    b4 was cancelled after the same 15m1s. Its annotation was not read, so the same
+    cause is `assumed` for b4.
+  - b3: one test failed, `symlink_to_a_session_file_is_refused_as_non_regular_first`
+    in `crates/unblock-sync/tests/session_files.rs`. The diff of b3 changes one file in
+    `unblock-cli`. `unblock-sync` depends on `unblock-storage`, `unblock-model` and
+    `unblock-error`, not on `unblock-cli`. The diff cannot change that test. The same
+    test passed on the baseline and on b1, so it is intermittent on the macOS runner:
+    one failure in three executions.
+- None of the three results is caused by a diff as far as the evidence goes. For b2 and
+  b4 one step of the job, `sync_target_lock_retention_cli`, does compile the changed
+  crate and never ran. It can be run on the owner's machine at no CI cost.
+- The definition of "green" fixed before the runs has no rule for a job that did not
+  start or for a failure the diff cannot cause. This is a gap in the criterion, found
+  by the pilot.
 - No agent looked at CI after opening its pull request, and each session was closed
   when the pull request was open. The runbook ends a run at green CI or at the time box.
   So for b2, b3 and b4 the outcome is not settled: the agent was not given the chance to
   see and fix a red CI.
 
-Outcome as recorded: b1 `delivered`. b2, b3 and b4 open, pending the cause of the
-`exclusivity` result.
+Outcome as recorded: b1 `delivered`. b2, b3 and b4 are not green by the definition as
+written, for causes outside their diffs. Their outcome waits for the owner's decision
+on the gap above.
 
 ## What is missing
 
-1. **The cause of three CI results.** See "CI results" below.
+1. **The outcome of b2, b3 and b4.** See "CI results" above.
 2. **Defects.** The three held-out check files have the same hash, and that hash is
    the hash of the two-line format example of the runbook. No real check was written.
    Checks written now are written after the runs and after the operator saw the final
