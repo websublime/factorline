@@ -113,6 +113,14 @@ The CI of the reference repository enforces part of the current process. Its
 baseline pull request, with `run-report-gate` and the `release` workflow excluded in
 every run. The list is in `pilot-runbook.md`.
 
+`stated` Two rules were added after the pilot and accepted by the owner on 2026-12-17.
+They apply to arms A, B and C from now on.
+
+- A job that did not start is not a result. It is run again.
+- A failure in a crate that the diff neither changes nor causes to recompile gets one
+  re-run. If the re-run passes, the job counts as green. The claim that the diff cannot
+  cause the failure needs evidence from the dependency graph, recorded with the result.
+
 The agent can still open the process files with its tools, so each run records whether
 it read `CLAUDE.md`, `AGENTS.md` or `docs/PROCESS.md`.
 

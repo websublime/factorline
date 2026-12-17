@@ -92,9 +92,22 @@ What this shows:
   So for b2, b3 and b4 the outcome is not settled: the agent was not given the chance to
   see and fix a red CI.
 
-Outcome as recorded: b1 `delivered`. b2, b3 and b4 are not green by the definition as
-written, for causes outside their diffs. Their outcome waits for the owner's decision
-on the gap above.
+The owner accepted two rules for these cases on 2026-12-17. They are in `spike.md`.
+
+The step of the job that compiles the changed crate was run on the owner's machine on
+2026-12-17, on the branches of b2 and b4:
+`cargo test -p unblock-cli --locked --test sync_target_lock_retention_cli`.
+Both: 3 passed, 0 failed, 1 ignored. This is a local run of one step, not the CI job.
+
+| Run | Outcome | Basis |
+| --- | --- | --- |
+| b1 | `delivered` | Green CI |
+| b2 | Open | The `exclusivity` job never started. The step that depends on the diff passes locally. No CI re-run yet |
+| b3 | Open | One intermittent failure the diff cannot cause. No CI re-run yet |
+| b4 | Open | As b2, with the cause of the cancel `assumed` |
+
+By the two rules, each of b2, b3 and b4 becomes `delivered` when one re-run of the
+`exclusivity` job passes.
 
 ## What is missing
 
