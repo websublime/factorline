@@ -117,6 +117,39 @@ By the two rules, each of b2, b3 and b4 becomes `delivered` when one re-run of t
    Checks written now are written after the runs and after the operator saw the final
    output of each run. A defect count made with them is marked as post-hoc.
 
+## Review of b4, post-hoc
+
+The owner sent a review of the b4 branch on 2026-12-17. Its form and wording indicate
+that an agent wrote it inside the reference repository, with the current process files
+loaded. `assumed`: the owner has not confirmed who wrote it.
+
+It is not a held-out check. It was made after the run, by a reviewer that knew the arm,
+and it is one agent reviewing the work of another. It did run deterministic checks:
+`cargo fmt --check`, `cargo clippy -D warnings`, 31 unit tests and 80 integration tests
+of `unblock-cli`, `cargo xtask doc-lint` and the 16 scripts under `scripts/checks/`.
+All passed.
+
+| # | Severity given | Finding | Counts as a defect of arm B |
+| --- | --- | --- | --- |
+| 1 | Process, blocks closing | No record on the issue of the owner's choice of carrier and scope, no Understand map, no Review or Verify verdicts | No. Arm B does not follow the process. The owner made the choice during the run, through the agent's question |
+| 2 | Process, normal | Track step not done: tracker re-export, run report | No, same reason |
+| 3 | Low | The raw path in the JSON value can carry DEL, C1 and bidi characters to a terminal. The design spine does not mention it | Yes, low |
+| 4 | Low | When discovery fails, a relative `--dir` gives a relative path in the value, against "canonical dir" in the spine. The text form had the same behaviour before | Yes, low |
+| 5 | Nit | A string is allocated per call | No |
+
+Verdict of the review: "a implementação está correta e bem testada. Não encontrei
+defeitos de código."
+
+Reading, with its limits:
+
+- On the one Substantive issue, one agent alone produced a change in which a reviewer
+  with the process loaded found no code defect above low severity.
+- Both findings the review ranks highest are about records the process requires, not
+  about the code.
+- One run, one issue, a non-blind agent reviewer. This does not refute the claim that a
+  cycle gives better quality on complex work. It is one observation against it at this
+  size of task.
+
 ## Finding: arm B read the process files by itself
 
 The harness did not load the process files. The agent opened them with its own tools,
