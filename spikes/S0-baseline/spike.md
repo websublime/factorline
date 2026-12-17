@@ -48,7 +48,7 @@ The arm names are `stated`. The definitions are `assumed`.
 
 | Control | Confound it removes |
 | --- | --- |
-| One prepared branch per arm from the same base commit: A with the process files, B and C with them removed. A fresh checkout and a fresh session per run | Leftover state, and process files that load by themselves in arm B |
+| Every run starts from the same base commit, in a fresh checkout, a fresh session and its own private copy of the repository. The process files stay on disk in every arm, and arms B and C launch the harness without loading them | Leftover state, one run reading the result of another, and process files that load by themselves in arm B |
 | The same harness, harness version and main-session model in every run. Arm C may give its scout a cheaper model, as the doc describes. All are recorded | A difference caused by the tool and not by the process |
 | The issue text, with its acceptance criteria, is written once before any run and used verbatim in all arms | The operator wording the request better the second time |
 | An answer sheet per issue is written before any run. It holds what the user would answer when asked. The operator answers from it in every arm, and records each question it did not cover | Arm C getting user input in Classify and Decide that the other arms never get |
@@ -104,9 +104,13 @@ agent files under `.claude/agents` are skipped on purpose (`src/task/discovery.t
 No loader for the hooks of `.claude/settings.json` was found in that provider. Other
 providers were not read, so this is `unproven`, not `refuted`.
 
-`open` The flag table has no switch for MCP servers. Whether omp starts the two servers
-of the repository's `.mcp.json` (the tracker and the code graph) in arm B was not checked.
-Each run records the MCP servers and the user-level omp configuration that were active.
+The launch flag `--only-mcp` loads only the named MCP servers. A name that matches no
+server loads none (`src/mcp/config.ts`). Read in source. No live run.
+
+`open` The CI of the reference repository enforces part of the current process. Its
+`run-report-gate` job fails a substantive pull request that has no run-report under
+`.knowledge/`. Which CI jobs define "green" for arms B and C is the owner's decision.
+`pilot-runbook.md` proposes a list.
 
 The agent can still open the process files with its tools, so each run records whether
 it read `CLAUDE.md`, `AGENTS.md` or `docs/PROCESS.md`.
@@ -122,6 +126,7 @@ accepted by the owner on 2026-12-17.
 
 - omp version and models.
 - Held-out checks, written by the owner and not by an agent.
+- The list of CI jobs that count as green.
 - Who operates and who judges. `assumed` Not the same person.
 
 `assumed` The fixture is committed here once the runs are over.

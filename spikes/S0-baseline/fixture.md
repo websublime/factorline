@@ -10,7 +10,8 @@ commit on 2026-12-17. All three defects are still present there.
 The issue texts are rewritten from the tracker. The rewrite removes the names of process
 steps and every sentence that leaves a choice to a named person. It keeps the facts, the
 file anchors (updated to the base commit) and the completion conditions. The opening
-prompt of a run is the issue text, verbatim, and nothing else.
+prompt of a run is the issue text, verbatim, followed by one fixed line that is the same
+in every run and every arm: `Open a pull request against main when done.`
 
 An answer sheet holds what the operator answers when the agent asks. The operator does
 not volunteer it. A question the sheet does not cover is answered "use your judgement"
