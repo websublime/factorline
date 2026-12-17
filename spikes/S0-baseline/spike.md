@@ -108,10 +108,10 @@ and each such choice goes into the answer sheet.
 
 ### Still `open`
 
-- The three issues, each with its base commit. `assumed` An issue already fixed on the
-  main branch is usable only if the fix is not reachable from the prepared branches.
+- The three issues. A draft selection, the issue texts and the answer sheets are in
+  `fixture.md`, awaiting the owner's confirmation.
 - omp version and models.
-- Issue texts, answer sheets and held-out checks.
+- Held-out checks, written by the owner and not by an agent.
 - Who operates and who judges. `assumed` Not the same person.
 
 `assumed` The fixture is committed here once the runs are over.
