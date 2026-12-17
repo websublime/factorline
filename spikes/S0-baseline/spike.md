@@ -68,12 +68,32 @@ The arm names are `stated`. The definitions are `assumed`.
 
 `open` The time box per run.
 
-## Fixture (`open`)
+## Fixture
 
-Nothing is chosen.
+### Reference repository
 
-- Reference repository. The doc names the unblock repository as the reference case for
-  the process files.
+`stated` The owner proposed `websublime/unblock` on 2026-12-17.
+
+Checked on 2026-12-17 at commit `0502ba0` (a shallow clone of the default branch):
+
+| Condition | Result | Evidence |
+| --- | --- | --- |
+| Holds the current process files | Yes | `CLAUDE.md`, `AGENTS.md`, `docs/PROCESS.md`, `docs/STYLE.md`, `.claude/agents/` (12 agent files), `.claude/settings.json` with hooks |
+| Issues without a public fix | Yes, for open issues | `.unblock/issues.jsonl`: 150 issues, 80 not closed. Not checked: whether a branch or an open pull request already holds a fix for any of them |
+| CI runs on pull requests | Yes | `.github/workflows/ci.yml` has a `pull_request` trigger |
+| A stack the owner knows | `assumed` | Rust workspace, the owner's own repository |
+
+`open` Arm B and arm C cannot simply delete the process files. The `doc-lint` job and
+the scripts under `scripts/checks/` read `CLAUDE.md` and `docs/PROCESS.md`, so CI is
+expected to fail without them. Not run. The way to keep the files on disk and out of the
+agent's context has to be chosen and verified in the harness documentation before the pilot.
+
+`assumed` Many issue texts name steps of the current process and end with a choice
+left to the owner. The issue texts for the spike are rewritten without process terms,
+and each such choice goes into the answer sheet.
+
+### Still `open`
+
 - The three issues, each with its base commit. `assumed` An issue already fixed on the
   main branch is usable only if the fix is not reachable from the prepared branches.
 - Harness, harness version and models.
