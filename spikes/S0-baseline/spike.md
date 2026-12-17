@@ -107,10 +107,11 @@ providers were not read, so this is `unproven`, not `refuted`.
 The launch flag `--only-mcp` loads only the named MCP servers. A name that matches no
 server loads none (`src/mcp/config.ts`). Read in source. No live run.
 
-`open` The CI of the reference repository enforces part of the current process. Its
+The CI of the reference repository enforces part of the current process. Its
 `run-report-gate` job fails a substantive pull request that has no run-report under
-`.knowledge/`. Which CI jobs define "green" for arms B and C is the owner's decision.
-`pilot-runbook.md` proposes a list.
+`.knowledge/`. `stated` The owner accepted on 2026-12-17 that "green" means every job that is green on a
+baseline pull request, with `run-report-gate` and the `release` workflow excluded in
+every run. The list is in `pilot-runbook.md`.
 
 The agent can still open the process files with its tools, so each run records whether
 it read `CLAUDE.md`, `AGENTS.md` or `docs/PROCESS.md`.
@@ -126,7 +127,6 @@ accepted by the owner on 2026-12-17.
 
 - omp version and models.
 - Held-out checks, written by the owner and not by an agent.
-- The list of CI jobs that count as green.
 - Who operates and who judges. `assumed` Not the same person.
 
 `assumed` The fixture is committed here once the runs are over.

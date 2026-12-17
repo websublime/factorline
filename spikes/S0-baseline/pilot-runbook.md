@@ -52,8 +52,7 @@ Issue texts and answer sheets: `fixture.md`. Base commit of `websublime/unblock`
    - The `release` workflow. It runs on pull requests and uses a repository secret
      that a private copy does not have.
 
-   `open` The owner confirms this list before the first run. It is the definition of
-   the gate of arm B, so it is not the author's to fix.
+   `stated` Accepted by the owner on 2026-12-17.
 8. Check that `~/.agent/SYSTEM.md` and `~/.agents/SYSTEM.md` do not exist. The source
    loads them from the real home directory, and neither `--profile` nor
    `--no-context-files` stops that (`src/discovery/agents.ts`, `src/system-prompt.ts`).
