@@ -373,6 +373,103 @@ for r in base b1 b2 b3 b4; do gh repo delete "miguelramos/s0-unblock-$r" --yes; 
 
 ---
 
+## Run b5: a issue pesada
+
+Esta parte foi acrescentada depois das quatro primeiras runs. A definição está em `b5.md`.
+
+Objetivo: ver se um agente sozinho aguenta uma tarefa grande, a FR-19 (`ub-lp9.5`).
+
+### Passo 21. Escrever o que esperas da FR-19
+
+Antes de correr, cria o ficheiro `~/s0/checks/ub-lp9.5.md` e responde a estas seis
+perguntas, uma ou duas linhas cada. Responde pela tua cabeça. Não perguntes a um agente.
+
+```
+1. Onde é que um gate bloqueia? Dentro da mudança de estado da issue, ou numa consulta à parte?
+2. Quem diz que um gate passou (por exemplo ci_green), e por onde entra essa informação?
+3. O que acontece num projeto sem policy.toml?
+4. Que mudanças de estado podem ter gates?
+5. O que não pode mudar? (versão do contrato MCP, schema da base de dados, comandos existentes)
+6. O que tem de vir no pull request para fazeres merge? (testes, docs, snapshots)
+```
+
+Se não souberes responder a uma, escreve `não sei, decide o agente`. Também é uma resposta.
+
+Depois:
+
+```sh
+shasum -a 256 ~/s0/checks/ub-lp9.5.md
+```
+
+Envia só a linha do hash na thread. O conteúdo envias depois da run.
+
+### Passo 22. Atualizar os prompts e criar a cópia
+
+```sh
+cd ~/s0/factorline && git pull
+cd ~/s0/base
+gh repo create "miguelramos/s0-unblock-b5" --private
+git push "https://github.com/miguelramos/s0-unblock-b5.git" HEAD:refs/heads/main
+cd ~/s0
+git clone https://github.com/miguelramos/s0-unblock-b5.git run-b5
+cd run-b5
+```
+
+Deves ver: em `~/s0/factorline/spikes/S0-baseline/prompts/` passa a existir `ub-lp9.5.md`.
+
+### Passo 23. Escolher o tempo máximo
+
+A b4 demorou 13 minutos. Esta tarefa é maior. Escolhe o tempo antes de começar e aponta-o.
+
+### Passo 24. Correr
+
+Igual aos passos 10 a 14, com `b5` no lugar de `b1`:
+
+```sh
+omp --profile s0-pilot \
+    --no-context-files --no-rules --no-skills --no-extensions \
+    --only-mcp none \
+    --model anthropic/claude-opus-5-5 \
+    --session-dir ~/s0/sessions/b5
+```
+
+Prompt:
+
+```sh
+pbcopy < ~/s0/factorline/spikes/S0-baseline/prompts/ub-lp9.5.md
+```
+
+Regras durante a run:
+
+- Se o agente perguntar, responde só com o que escreveste no passo 21.
+- Se a pergunta não estiver lá, responde `use your judgement` e aponta-a.
+- Conta cada resposta tua como uma mensagem.
+- Não feches a sessão quando o pull request abrir. Espera pelo CI:
+
+```sh
+cd ~/s0/run-b5 && gh pr checks --watch
+```
+
+- Se o CI falhar, não digas nada. Se o agente não reagir sozinho até ao fim do tempo
+  máximo, a run acaba aí.
+- O job `exclusivity` pode não arrancar por falta de runner macOS. Nesse caso corre-o
+  outra vez: `gh run rerun --failed`.
+
+### Passo 25. Depois da run
+
+Envia na thread:
+
+1. A hora do prompt, a hora do fim e quantas mensagens tuas.
+2. O resultado de `/session info`.
+3. O resultado de `gh pr checks`.
+4. O conteúdo de `~/s0/checks/ub-lp9.5.md`.
+5. Para cada uma das seis respostas: o resultado cumpre, sim ou não.
+6. Fazias merge tal como está?
+
+O ponto 6 lê-se no diff, por ti. Não peças a review a um agente desta vez.
+
+---
+
 ## O que este guia não garante
 
 - Nenhum comando foi corrido. Os do omp vêm da leitura do source da versão 19.7.1.
