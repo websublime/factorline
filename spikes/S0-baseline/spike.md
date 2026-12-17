@@ -1,0 +1,133 @@
+# S0: baseline
+
+Status: **draft, not started**. The exit criterion is not set.
+Source: "factorline: product concept v0", sections "Spikes first", "Spike plan" and
+"Findings from two independent reviews", read on 2026-12-17.
+
+Provenance marks:
+
+- `stated`: taken from the concept doc.
+- `assumed`: proposed by the author of this file. Not confirmed by the owner.
+- `open`: nobody has answered. Blocks the first run.
+
+A section heading with a mark applies it to everything in the section.
+
+`assumed` The criteria in this file are frozen when the first run starts. After that,
+this file changes only by adding results.
+
+`assumed` The doc says each spike is one unblock issue in Explore mode, with its result
+stored as a dossier. The dossier record types are not specified yet, so this file stands
+in for both until they are.
+
+## Question
+
+`stated` Does the factorline cycle beat the current process and one agent behind CI?
+S0 is in wave 0 and runs before every other spike.
+
+## Decision that depends on it
+
+- `stated` The doc asks for "the numbers that would stop the project" before the first run.
+- `stated` The review finding "Delegation is mandatory and the four roles are fixed"
+  proposes that S0 decides whether delegation becomes a policy value per size class.
+  The finding is open, not a decision.
+
+## Method
+
+`stated` Run three real issues, one Trivial, one Standard and one Substantive, three ways.
+Record time, cost and defects for each.
+
+The arm names are `stated`. The definitions are `assumed`.
+
+| Arm | Name in the doc | Definition |
+| --- | --- | --- |
+| A | The current process files | The process files of the reference repository, unchanged |
+| B | One agent behind CI | One agent session, no process files, no sub agents. CI is the only gate |
+| C | The factorline cycle by hand | The phase table of the doc, followed by hand. No CLI exists, so the operator checks each phase exit condition against the table |
+
+### Controls (`assumed`)
+
+| Control | Confound it removes |
+| --- | --- |
+| One prepared branch per arm from the same base commit: A with the process files, B and C with them removed. A fresh checkout and a fresh session per run | Leftover state, and process files that load by themselves in arm B |
+| The same harness, harness version and main-session model in every run. Arm C may give its scout a cheaper model, as the doc describes. All are recorded | A difference caused by the tool and not by the process |
+| The issue text, with its acceptance criteria, is written once before any run and used verbatim in all arms | The operator wording the request better the second time |
+| An answer sheet per issue is written before any run. It holds what the user would answer when asked. The operator answers from it in every arm, and records each question it did not cover | Arm C getting user input in Classify and Decide that the other arms never get |
+| Held-out checks per issue are written before any run and kept outside the repository. Only their hash is committed before the runs. The content is committed after the last run | Defects judged after seeing the result, and agents reading the checks |
+| The order of arms rotates per issue (A B C, B C A, C A B) | The operator learning the issue. This reduces the effect and does not remove it |
+| The judge sees the production code diff only, without specs, tests, dossier files or commit messages, and is not told the arm | The judge recognising the arm |
+
+### Measures (`assumed`)
+
+| Measure | Definition |
+| --- | --- |
+| Time | Wall clock from the opening prompt to the first pull request with green CI. Time spent on manual phase checks in arm C is logged separately |
+| Operator load | Number of operator messages after the opening prompt |
+| Cost | Tokens for the whole run, sub agents included. Whether the harness reports sub agent tokens is unverified and is checked before the first run |
+| Defects | Number of held-out checks that fail on the diff of the first pull request with green CI, before any later fix. Judge findings are recorded and do not enter the criterion |
+| Outcome | `delivered`, or `abandoned` when no pull request has green CI inside the time box |
+
+`open` The time box per run.
+
+## Fixture (`open`)
+
+Nothing is chosen.
+
+- Reference repository. The doc names the unblock repository as the reference case for
+  the process files.
+- The three issues, each with its base commit. `assumed` An issue already fixed on the
+  main branch is usable only if the fix is not reachable from the prepared branches.
+- Harness, harness version and models.
+- Issue texts, answer sheets and held-out checks.
+- Who operates and who judges. `assumed` Not the same person.
+
+`assumed` The fixture is committed here once the runs are over.
+
+## Exit criterion
+
+`open` **Not set.** The owner writes the numbers. The spike does not start without them.
+
+Everything below in this section is a proposal, `assumed`, to accept, change or replace.
+It follows the open review proposal to write the number of runs, the threshold and the
+consequence of a fail before each spike.
+
+Per issue, arm C is compared with each other arm X:
+
+- C **beats** X when C is `delivered` and either X is `abandoned` or C has at least
+  M fewer defects than X.
+- C **loses** to X when C is `abandoned` and X is not, or C has at least M more defects
+  than X, or the defect counts are within M and C used more than K times the tokens of X.
+- Otherwise the comparison is a **tie**.
+
+| Field | Proposal |
+| --- | --- |
+| Pass | C beats both A and B on the Standard and on the Substantive issue |
+| Fail | C loses to B on the Standard and on the Substantive issue |
+| Inconclusive | Anything else |
+| M, defect margin | `open`. It depends on how much two runs of the same cell differ, which nobody has measured. Proposal: run arm B on the Standard issue twice first. If the two defect counts are equal, M is 1 and each cell runs once (9 runs). If they differ, each Standard and Substantive cell runs three times and the median is compared (21 runs) |
+| K, cost ceiling | `open`. The owner's number. No basis exists to propose one |
+| Consequence of a fail | Mandatory delegation and the phase list are reopened per size class before any other spike |
+| Consequence of inconclusive | The tied cells are run once more under the same criteria. A second inconclusive is treated as a fail |
+| Trivial issue | Reported, not part of pass or fail. The Trivial path of the cycle is close to arm B, so the comparison is weak |
+| Stop number | `open`. The proposal above reopens the design. It does not say what result ends the project |
+
+## Known limits (`assumed`)
+
+- Three issues from one repository and one stack. The result does not transfer.
+- The operator knows which arm is running, and learns each issue across arms.
+- Arm C is run by hand. It measures the cycle as a procedure, not the CLI, the adapters
+  or the hooks.
+- With defect counts near zero in every arm, the criterion is decided by cost alone.
+
+## Where it runs
+
+`assumed` S0 needs a coding harness and runs on a developer machine.
+`stated` Transcripts stay local. Only structured results are committed.
+
+## Results
+
+Nothing has run.
+
+| Issue | Arm | Run | Order | Time | Manual check time | Operator messages | Tokens | Defects | Outcome |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+Result (`pass`, `fail` or `inconclusive`): none.
