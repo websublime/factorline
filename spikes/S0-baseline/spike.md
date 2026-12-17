@@ -98,18 +98,28 @@ skipped (`src/sdk.ts`, `pinnedContextFiles`). The flags `--no-rules`, `--no-skil
 `assumed` Arm B and arm C keep the process files on disk and launch omp with
 `--no-context-files --no-rules --no-skills --no-extensions`.
 
-`open` Not checked: whether omp loads the hooks and agents under `.claude/` with these
-flags. The agent can still open the files with its tools, so each run records whether it
-read `CLAUDE.md`, `AGENTS.md` or `docs/PROCESS.md`.
+Read in the same source: the provider for Claude-style project folders registers MCP
+servers, context files, skills and slash commands only (`src/discovery/claude.ts`), and
+agent files under `.claude/agents` are skipped on purpose (`src/task/discovery.ts`).
+No loader for the hooks of `.claude/settings.json` was found in that provider. Other
+providers were not read, so this is `unproven`, not `refuted`.
+
+`open` The flag table has no switch for MCP servers. Whether omp starts the two servers
+of the repository's `.mcp.json` (the tracker and the code graph) in arm B was not checked.
+Each run records the MCP servers and the user-level omp configuration that were active.
+
+The agent can still open the process files with its tools, so each run records whether
+it read `CLAUDE.md`, `AGENTS.md` or `docs/PROCESS.md`.
 
 `assumed` Many issue texts name steps of the current process and end with a choice
 left to the owner. The issue texts for the spike are rewritten without process terms,
 and each such choice goes into the answer sheet.
 
+`stated` The three issues, their texts and their answer sheets are in `fixture.md`,
+accepted by the owner on 2026-12-17.
+
 ### Still `open`
 
-- The three issues. A draft selection, the issue texts and the answer sheets are in
-  `fixture.md`, awaiting the owner's confirmation.
 - omp version and models.
 - Held-out checks, written by the owner and not by an agent.
 - Who operates and who judges. `assumed` Not the same person.

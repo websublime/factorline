@@ -1,6 +1,7 @@
 # S0 fixture: issues and answer sheets
 
-Status: **draft, awaiting the owner's confirmation**. Nothing has run.
+Status: **accepted by the owner on 2026-12-17**. Nothing has run. Not reviewed by a
+context that did not write it.
 
 Repository: `websublime/unblock`. Base commit: `0502ba0a36282b73d7bbe45b67d137350a4ec4fb`.
 Each issue below was read in `.unblock/issues.jsonl` and checked against the code at that
@@ -21,15 +22,14 @@ Held-out checks are not in this file and are not written by an agent.
 
 | Class | Issue | Why it fits the class | Mark |
 | --- | --- | --- | --- |
-| Trivial | `ub-lp9.46` | One test file. No interface or spec change | `assumed`, replaces `ub-a3w` |
-| Standard | `ub-lp9.33` | One module (`commands/agents.rs`). No public contract change if the pairing rule is chosen | `stated`, accepted by the owner on 2026-12-17 |
+| Trivial | `ub-lp9.46` | One test file. No interface or spec change | `stated`, accepted by the owner on 2026-12-17. Replaces `ub-a3w` |
+| Standard | `ub-lp9.33` | One module (`commands/agents.rs`). No public contract change if the pairing rule is chosen | `stated`, accepted on 2026-12-17 |
 | Substantive | `ub-lp9.37` | Changes the error payload, a public contract, and the design spine | `stated`, accepted by the owner on 2026-12-17 |
 
 `ub-a3w` was accepted by the owner as the Trivial issue and is withdrawn by the author
 of this file. Its completion conditions require a re-measured figure and a note in the
 PRD, so it touches the spec and more than one file. That is not Trivial as the concept
-doc defines it ("One file, no interface or spec change"). The replacement needs the
-owner's confirmation.
+doc defines it ("One file, no interface or spec change").
 
 The size classes are a reading of the issue texts. No diff exists, so none is verified.
 
@@ -92,7 +92,7 @@ Done when:
 
 | If the agent asks | Answer | Mark |
 | --- | --- | --- |
-| Which rule for a malformed file: a stricter pairing, or refuse with an error? | A stricter pairing. Look for END only after a BEGIN, and skip a BEGIN whose END lies past the next BEGIN. No new error | `open`. Proposed by the author because a new refusal changes public behaviour and moves the issue out of Standard |
+| Which rule for a malformed file: a stricter pairing, or refuse with an error? | A stricter pairing. Look for END only after a BEGIN, and skip a BEGIN whose END lies past the next BEGIN. No new error | `stated`, accepted by the owner on 2026-12-17. A new refusal would change public behaviour and move the issue out of Standard |
 | May the marker strings change? | No | `assumed` |
 
 ## Substantive: `ub-lp9.37`
@@ -135,6 +135,6 @@ pin the structured value on both error paths.
 
 | If the agent asks | Answer | Mark |
 | --- | --- | --- |
-| Which carrier? | A key in the `context` map, if the check shows it needs no contract bump. Otherwise stop and report | `open`. Proposed by the author. The issue leaves this to the owner |
-| Is the success-path hint in scope? | No. Error paths only | `open`. Proposed by the author |
+| Which carrier? | A key in the `context` map, if the check shows it needs no contract bump. Otherwise stop and report | `stated`, accepted by the owner on 2026-12-17 |
+| Is the success-path hint in scope? | No. Error paths only | `stated`, accepted by the owner on 2026-12-17 |
 | What is the key and its shape? | Use your judgement and state it in the design spine | `assumed` |
