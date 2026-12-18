@@ -106,6 +106,11 @@ Both: 3 passed, 0 failed, 1 ignored. This is a local run of one step, not the CI
 | b3 | Open | One intermittent failure the diff cannot cause. No CI re-run yet |
 | b4 | Open | As b2, with the cause of the cancel `assumed` |
 
+Update, 2026-12-18. The owner deleted the private copies and the local folders of
+runs b1 to b5 (`stated`). The re-runs can no longer happen, so the outcome of b2, b3
+and b4 stays open for good. The b5 pull request is gone too. Its diff and the session
+logs were sent before and are kept outside the repository.
+
 By the two rules, each of b2, b3 and b4 becomes `delivered` when one re-run of the
 `exclusivity` job passes.
 

@@ -58,43 +58,54 @@ fim. Conta com uma tarde. É uma estimativa minha, sem medição.
 
 ### Passo 1. Criar uma pasta nova, só para esta corrida
 
-A pasta `~/s0` tem o resultado da corrida anterior e as tuas respostas. Esta corrida
-fica noutra pasta, `~/s0c1`, para que nenhuma sessão as encontre.
+As pastas e as cópias privadas das corridas anteriores foram apagadas. Este passo
+começa do zero.
 
 ```sh
-cd ~/s0/factorline && git pull
 mkdir -p ~/s0c1/papeis ~/s0c1/sessoes
-cp ~/s0/factorline/spikes/S0-baseline/prompts/c1/*.md ~/s0c1/papeis/
-ls ~/s0c1/papeis
-git -C ~/s0/base rev-parse HEAD
+cd ~/s0c1
+git clone -b claude/project-thread-3abcmi https://github.com/websublime/factorline.git guia
+cp guia/spikes/S0-baseline/prompts/c1/*.md papeis/
+rm -rf guia
+ls papeis
 ```
 
 Deves ver: oito ficheiros (`challenge.md`, `implement.md`, `oracle.md`,
-`orchestrator.md`, `review.md`, `scout.md`, `spec.md`, `verify.md`) e depois a linha
-`0502ba0a36282b73d7bbe45b67d137350a4ec4fb`.
+`orchestrator.md`, `review.md`, `scout.md`, `spec.md`, `verify.md`).
 
-Se a última linha for diferente, pára e diz-me.
+A pasta `guia` é apagada de propósito. Tem os resultados da corrida anterior, e
+nenhuma sessão os deve encontrar. Segue este guia pelo browser.
 
 ### Passo 2. Criar a cópia privada do unblock
 
-Os comandos usam `miguelramos` como dono da cópia no GitHub, como nas corridas
-anteriores.
+A cópia parte do mesmo commit do unblock que as corridas anteriores usaram. Os
+comandos usam `miguelramos` como dono da cópia no GitHub.
 
 ```sh
-cd ~/s0/base
+cd ~/s0c1
+git clone https://github.com/websublime/unblock.git base
+cd base
+git checkout 0502ba0a36282b73d7bbe45b67d137350a4ec4fb
 gh repo create "miguelramos/s0-unblock-c1" --private
 git push "https://github.com/miguelramos/s0-unblock-c1.git" HEAD:refs/heads/main
 cd ~/s0c1
+rm -rf base
 git clone https://github.com/miguelramos/s0-unblock-c1.git run-c1
 cd run-c1
+git rev-parse HEAD
 git checkout -b corrida-c1
 mkdir .dossier
 echo ".dossier/" >> .git/info/exclude
 git status --short
 ```
 
-Deves ver: o último comando não escreve nada. A pasta `.dossier` existe e o git
-ignora-a, por isso não chega ao GitHub.
+Deves ver: a linha `0502ba0a36282b73d7bbe45b67d137350a4ec4fb`, e o último comando não
+escreve nada. A pasta `.dossier` existe e o git ignora-a, por isso não chega ao GitHub.
+
+Se o `git checkout 0502ba0…` falhar, pára e diz-me.
+
+Se o `gh repo create` disser que o nome já existe, a cópia antiga não foi apagada.
+Pára e diz-me.
 
 ### Passo 3. Criar os atalhos e escolher a hora máxima
 
@@ -525,8 +536,8 @@ grep -rlE "/s0/|run-b5|s0-unblock-b5|checks/ub-lp9" ~/s0c1/sessoes > ~/s0c1/fuga
 cd ~/s0c1 && zip -r c1-envio.zip horas.txt custos.txt selos.txt checks.txt tamanho.txt fugas.txt run-c1/.dossier sessoes
 ```
 
-O ficheiro `fugas.txt` diz se alguma sessão foi ler a pasta da corrida anterior. Pode
-estar vazio.
+O ficheiro `fugas.txt` diz se alguma sessão foi procurar a corrida anterior. Deve
+estar vazio, porque as pastas e as cópias antigas foram apagadas.
 
 Envia na thread:
 
@@ -544,8 +555,7 @@ repositório.
 - A limitação de ferramentas por papel (`--no-tools --tools`) foi lida no código do
   omp e não foi experimentada.
 - Nada impede o autor dos testes de ler mais do que a especificação, nem uma sessão
-  com `bash` de ler outras pastas ou o pull request da corrida anterior. Vejo isso
-  depois, nos registos das sessões.
+  com `bash` de ler outras pastas. Vejo isso depois, nos registos das sessões.
 - Os textos dos papéis são um primeiro rascunho meu.
 - Tu já sabes o que a corrida anterior construiu e o que querias. Isso torna o teu
   "fazia merge" menos forte como prova.
